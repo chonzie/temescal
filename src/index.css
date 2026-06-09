@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-temescal-bg text-temescal-ink font-sans antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-temescal-bg;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #e0cdb1;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d2691e;
+  }
+
+  ::selection {
+    background: rgba(210, 105, 30, 0.25);
+    color: #3a2e25;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-temescal-surface border border-temescal-border rounded-xl shadow-sm;
+  }
+
+  .btn-primary {
+    @apply bg-temescal-primary text-white font-display font-semibold px-4 py-2 rounded-lg
+           hover:bg-temescal-accent transition-colors duration-150 text-sm;
+  }
+
+  .btn-ghost {
+    @apply border border-temescal-border text-temescal-ink font-display px-4 py-2 rounded-lg
+           hover:border-temescal-primary hover:text-temescal-primary transition-colors duration-150 text-sm;
+  }
+
+  .tag-pill {
+    @apply font-mono text-xs px-2 py-0.5 rounded-full border;
+  }
+
+  .field {
+    @apply bg-temescal-surface border border-temescal-border rounded-lg px-3 py-2 text-sm
+           text-temescal-ink focus:outline-none focus:border-temescal-primary
+           focus:ring-1 focus:ring-temescal-primary/40 transition-colors;
+  }
+}
