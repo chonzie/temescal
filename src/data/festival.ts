@@ -91,15 +91,12 @@ export const vendors: Vendor[] = [
 
 const vd = (id: number) => vendors.find((v) => v.id === id)!;
 
+// Entertainment zones, arranged in a diamond on the festival map.
 export const venues: Venue[] = [
-  { id: 1, name: "Main Stage Plaza", address: "49th & Telegraph Ave", x: 50, y: 22 },
-  { id: 2, name: "Telegraph Tasting Tent", address: "4801 Telegraph Ave", x: 28, y: 40 },
-  { id: 3, name: "Alley Pop-up Court", address: "Temescal Alley", x: 70, y: 38 },
-  { id: 4, name: "49th Street Market", address: "49th St Plaza", x: 38, y: 65 },
-  { id: 5, name: "Demo Kitchen Pavilion", address: "5008 Telegraph Ave", x: 64, y: 60 },
-  { id: 6, name: "Brewers' Corner", address: "4115 Telegraph Ave", x: 20, y: 72 },
-  { id: 7, name: "Sweet Stop", address: "482 49th St", x: 80, y: 70 },
-  { id: 8, name: "Workshop Loft", address: "Temescal Works", x: 56, y: 85 },
+  { id: 1, name: "FOB Kitchen", performer: "Brother Khalil Trio", x: 50, y: 14 }, // top
+  { id: 2, name: "Good Times", performer: "DJ Frankie", x: 82, y: 50 }, // right
+  { id: 3, name: "Winky Dinky Dogs", performer: "DJ @Lus", x: 18, y: 50 }, // left
+  { id: 4, name: "Monster Pho", performer: "Nathan X Moody", x: 50, y: 86 }, // bottom
 ];
 
 export const venueById = (id: number) => venues.find((v) => v.id === id)!;
@@ -147,36 +144,36 @@ function ev(
 
 export const events: FoodEvent[] = [
   // ---- Day 1 ----
-  ev(1, "Pour-over Wake-up", "Start the day with a guided tasting of three single-origin coffees.", "tasting", 25, 1, 2, D1, "09:00", "09:45", "included", [6, 8, 11], true),
-  ev(2, "Sourdough & Pickle Spread", "Fresh-milled sourdough paired with house pickles and spreads.", "tasting", 22, 1, 2, D1, "09:30", "10:15", "included", [6, 9]),
-  ev(3, "Masa from Scratch", "Watch tortillas pressed and griddled to order on the demo line.", "demo", 35, 2, 5, D1, "10:00", "10:45", "free", [3, 8, 9], true),
-  ev(4, "Tea-Leaf Salad Toss", "The Burma Bites classic, tossed and explained tableside.", "tasting", 7, 1, 2, D1, "10:30", "11:15", "included", [6, 8, 9]),
-  ev(5, "Karaage Crunch Lab", "Side-by-side tasting of classic and vegan fried chicken.", "tasting", 6, 1, 2, D1, "11:00", "11:45", "included", [2, 9]),
-  ev(6, "Farmers' Market Opens", "Browse stalls from East Bay farmers and makers.", "market", 17, 4, 4, D1, "11:00", "16:00", "free", [1, 4, 8]),
-  ev(7, "Mac & Cheese Throwdown", "Five comfort-food recipes go head-to-head — you vote.", "tasting", 9, 1, 2, D1, "12:00", "12:45", "included", [6, 4, 9], true),
-  ev(8, "Wood-Oven Paella", "Saffron rice and seafood cooked over open flame.", "demo", 1, 2, 5, D1, "12:30", "13:30", "included", [3, 2, 9]),
-  ev(9, "Hazy IPA Flight", "Four pours straight from the neighborhood taproom.", "tasting", 36, 1, 6, D1, "13:00", "13:45", "included+", [7, 8, 11, 13]),
-  ev(10, "Alley Dumpling Pop-up", "A one-weekend-only dumpling kitchen in Temescal Alley.", "popup", 21, 3, 3, D1, "13:00", "15:00", "included", [2, 8, 9]),
-  ev(11, "Sourdough Pizza Live", "Blistered pies pulled from the corner oven every 10 minutes.", "demo", 28, 2, 5, D1, "14:00", "15:00", "included", [6, 9]),
-  ev(12, "Knife Skills 101", "A hands-on basics class — bring your curiosity, knives provided.", "workshop", 9, 6, 8, D1, "14:00", "15:00", "included+", [8, 9]),
-  ev(13, "Scoop Social", "Small-batch ice cream sandwiches built to order.", "tasting", 11, 1, 7, D1, "15:00", "15:45", "included", [5, 4, 6, 10], true),
-  ev(14, "Mole Masterclass", "La Calaca Loca breaks down a 20-ingredient mole.", "demo", 20, 2, 5, D1, "15:30", "16:30", "included+", [2, 3, 9]),
+  ev(1, "Pour-over Wake-up", "Start the day with a guided tasting of three single-origin coffees.", "tasting", 25, 1, 1, D1, "09:00", "09:45", "included", [6, 8, 11], true),
+  ev(2, "Sourdough & Pickle Spread", "Fresh-milled sourdough paired with house pickles and spreads.", "tasting", 22, 1, 1, D1, "09:30", "10:15", "included", [6, 9]),
+  ev(3, "Masa from Scratch", "Watch tortillas pressed and griddled to order on the demo line.", "demo", 35, 2, 3, D1, "10:00", "10:45", "free", [3, 8, 9], true),
+  ev(4, "Tea-Leaf Salad Toss", "The Burma Bites classic, tossed and explained tableside.", "tasting", 7, 1, 1, D1, "10:30", "11:15", "included", [6, 8, 9]),
+  ev(5, "Karaage Crunch Lab", "Side-by-side tasting of classic and vegan fried chicken.", "tasting", 6, 1, 1, D1, "11:00", "11:45", "included", [2, 9]),
+  ev(6, "Farmers' Market Opens", "Browse stalls from East Bay farmers and makers.", "market", 17, 4, 2, D1, "11:00", "16:00", "free", [1, 4, 8]),
+  ev(7, "Mac & Cheese Throwdown", "Five comfort-food recipes go head-to-head — you vote.", "tasting", 9, 1, 1, D1, "12:00", "12:45", "included", [6, 4, 9], true),
+  ev(8, "Wood-Oven Paella", "Saffron rice and seafood cooked over open flame.", "demo", 1, 2, 3, D1, "12:30", "13:30", "included", [3, 2, 9]),
+  ev(9, "Hazy IPA Flight", "Four pours straight from the neighborhood taproom.", "tasting", 36, 1, 3, D1, "13:00", "13:45", "included+", [7, 8, 11, 13]),
+  ev(10, "Alley Dumpling Pop-up", "A one-weekend-only dumpling kitchen in Temescal Alley.", "popup", 21, 3, 2, D1, "13:00", "15:00", "included", [2, 8, 9]),
+  ev(11, "Sourdough Pizza Live", "Blistered pies pulled from the corner oven every 10 minutes.", "demo", 28, 2, 3, D1, "14:00", "15:00", "included", [6, 9]),
+  ev(12, "Knife Skills 101", "A hands-on basics class — bring your curiosity, knives provided.", "workshop", 9, 6, 4, D1, "14:00", "15:00", "included+", [8, 9]),
+  ev(13, "Scoop Social", "Small-batch ice cream sandwiches built to order.", "tasting", 11, 1, 4, D1, "15:00", "15:45", "included", [5, 4, 6, 10], true),
+  ev(14, "Mole Masterclass", "La Calaca Loca breaks down a 20-ingredient mole.", "demo", 20, 2, 3, D1, "15:30", "16:30", "included+", [2, 3, 9]),
   ev(15, "Afro-Funk on the Plaza", "Live brass and funk to close out the afternoon.", "music", 40, 5, 1, D1, "16:00", "18:00", "free", [4, 8, 12], true),
-  ev(16, "Sunset Beer Garden", "Last call flights and snacks as the sun goes down.", "tasting", 15, 1, 6, D1, "17:00", "18:30", "included", [7, 11, 13]),
+  ev(16, "Sunset Beer Garden", "Last call flights and snacks as the sun goes down.", "tasting", 15, 1, 3, D1, "17:00", "18:30", "included", [7, 11, 13]),
 
   // ---- Day 2 ----
-  ev(17, "Cold Brew Clinic", "Dial in cold brew at home with the Mother Tongue team.", "workshop", 25, 6, 8, D2, "09:30", "10:30", "included+", [1, 6, 11], true),
-  ev(18, "Pastry Pull-Apart", "Warm laminated pastries fresh from the oven.", "tasting", 22, 1, 2, D2, "10:00", "10:45", "included", [5, 6, 10]),
-  ev(19, "Vegan Karaage Lab", "Bird & Buffalo's plant-based fried chicken, explained.", "demo", 6, 2, 5, D2, "10:30", "11:15", "free", [1, 2, 9], true),
-  ev(20, "Burmese Curry Tasting", "Three regional curries with coconut rice.", "tasting", 7, 1, 2, D2, "11:00", "11:45", "included", [2, 3, 9]),
-  ev(21, "Market Day Two", "Final-day deals from farmers and makers.", "market", 17, 4, 4, D2, "11:00", "16:00", "free", [1, 4, 8]),
-  ev(22, "Kids' Pizza Party", "Little chefs top and bake their own mini pies.", "workshop", 27, 6, 8, D2, "11:30", "12:30", "included", [4, 6, 9]),
-  ev(23, "Paella for a Crowd", "A giant communal pan, served by the plate.", "tasting", 1, 1, 2, D2, "12:00", "13:00", "included", [3, 2, 9], true),
-  ev(24, "Taco Pop-up", "A secret-menu taco kitchen in the alley.", "popup", 35, 3, 3, D2, "12:00", "14:00", "included", [2, 8, 9]),
-  ev(25, "Cheese-Pull Showdown", "The gooiest mac & cheese, judged live.", "demo", 9, 2, 5, D2, "12:30", "13:15", "included", [6, 4, 9]),
-  ev(26, "Pickling Workshop", "Take home a jar of quick pickles you make yourself.", "workshop", 26, 6, 8, D2, "13:00", "14:00", "included+", [1, 6, 9]),
-  ev(27, "Brewers' Q&A Flight", "Meet the brewers over a guided four-beer flight.", "tasting", 36, 1, 6, D2, "13:30", "14:30", "included+", [7, 8, 11, 13]),
-  ev(28, "Ice Cream Sandwich Bar", "Mix-and-match cookies and scoops.", "tasting", 11, 1, 7, D2, "14:00", "14:45", "included", [5, 4, 6, 10], true),
+  ev(17, "Cold Brew Clinic", "Dial in cold brew at home with the Mother Tongue team.", "workshop", 25, 6, 4, D2, "09:30", "10:30", "included+", [1, 6, 11], true),
+  ev(18, "Pastry Pull-Apart", "Warm laminated pastries fresh from the oven.", "tasting", 22, 1, 1, D2, "10:00", "10:45", "included", [5, 6, 10]),
+  ev(19, "Vegan Karaage Lab", "Bird & Buffalo's plant-based fried chicken, explained.", "demo", 6, 2, 3, D2, "10:30", "11:15", "free", [1, 2, 9], true),
+  ev(20, "Burmese Curry Tasting", "Three regional curries with coconut rice.", "tasting", 7, 1, 1, D2, "11:00", "11:45", "included", [2, 3, 9]),
+  ev(21, "Market Day Two", "Final-day deals from farmers and makers.", "market", 17, 4, 2, D2, "11:00", "16:00", "free", [1, 4, 8]),
+  ev(22, "Kids' Pizza Party", "Little chefs top and bake their own mini pies.", "workshop", 27, 6, 4, D2, "11:30", "12:30", "included", [4, 6, 9]),
+  ev(23, "Paella for a Crowd", "A giant communal pan, served by the plate.", "tasting", 1, 1, 1, D2, "12:00", "13:00", "included", [3, 2, 9], true),
+  ev(24, "Taco Pop-up", "A secret-menu taco kitchen in the alley.", "popup", 35, 3, 2, D2, "12:00", "14:00", "included", [2, 8, 9]),
+  ev(25, "Cheese-Pull Showdown", "The gooiest mac & cheese, judged live.", "demo", 9, 2, 3, D2, "12:30", "13:15", "included", [6, 4, 9]),
+  ev(26, "Pickling Workshop", "Take home a jar of quick pickles you make yourself.", "workshop", 26, 6, 4, D2, "13:00", "14:00", "included+", [1, 6, 9]),
+  ev(27, "Brewers' Q&A Flight", "Meet the brewers over a guided four-beer flight.", "tasting", 36, 1, 3, D2, "13:30", "14:30", "included+", [7, 8, 11, 13]),
+  ev(28, "Ice Cream Sandwich Bar", "Mix-and-match cookies and scoops.", "tasting", 11, 1, 4, D2, "14:00", "14:45", "included", [5, 4, 6, 10], true),
   ev(29, "Indie Folk Session", "An acoustic set on the main stage.", "music", 41, 5, 1, D2, "14:30", "16:00", "free", [4, 8, 12]),
   ev(30, "Grand Finale Feast", "A roving tasting passport across all kitchens.", "tasting", 4, 1, 1, D2, "16:00", "18:00", "included+", [8, 9], true),
   ev(31, "Closing DJ Set", "Dance it out as Taste of Temescal wraps.", "music", 40, 5, 1, D2, "18:00", "20:00", "free", [7, 8, 12, 13]),

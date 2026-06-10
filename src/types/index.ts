@@ -23,8 +23,10 @@ export interface Tag {
 
 export interface Venue {
   id: number;
+  /** Host vendor / physical location of the entertainment zone. */
   name: string;
-  address: string;
+  /** The performer at this entertainment zone. */
+  performer: string;
   /** Map position as a percentage (0-100) of the map area. */
   x: number;
   y: number;
